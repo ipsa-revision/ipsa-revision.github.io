@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="66 vidéos de cours rangées dans neuf cahiers, avec chapitres, sous-titres et recherche.">
+<meta name="description" content="66 cours écrits et interactifs, exercices corrigés, cartes mémo, annales et vidéos, rangés dans neuf cahiers.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#4cc3f7">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Révisions IPSA">
-<meta property="og:description" content="66 vidéos de cours rangées dans neuf cahiers, avec chapitres, sous-titres et recherche.">
+<meta property="og:description" content="66 cours écrits et interactifs, exercices corrigés, cartes mémo, annales et vidéos, rangés dans neuf cahiers.">
 <meta property="og:url" content="https://ipsa-revision.github.io/">
 <meta property="og:image" content="https://ipsa-revision.github.io/apercu.jpg">
 <meta property="og:image:width" content="1200">
@@ -23,6 +23,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Révisions IPSA</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&family=Playwrite+FR+Trad&display=swap">
+<link rel="stylesheet" href="katex/katex.min.css">
 <style>
 /* Couleurs : --c la matière, --e sa tranche foncée, --p sa teinte pâle. Clair = cahier à grands carreaux, sombre = tableau noir. */
 @property --c{syntax:"<color>";inherits:true;initial-value:#4cc3f7}
@@ -214,6 +215,7 @@ footer i{position:absolute;top:22px;font-style:normal;font-size:14px;font-weight
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 @media(prefers-reduced-motion:reduce){*,:root{transition-duration:.01s!important}}
 </style>
+<link rel="stylesheet" href="cours.css?v=81c0b8ac">
 </head>
 <body>
 
@@ -240,6 +242,11 @@ footer i{position:absolute;top:22px;font-style:normal;font-size:14px;font-weight
 <symbol id="i-suiv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13.5M12.5 5.5 19 12l-6.5 6.5"/></symbol>
 <symbol id="i-liste" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6H20M9.5 12H20M9.5 18H20M4.5 6v.1M4.5 12v.1M4.5 18v.1"/></symbol>
 <symbol id="i-st" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="4"/><path d="M6.5 15h6M16 15h1.5M6.5 11h1.5M11.5 11h6"/></symbol>
+<symbol id="i-cours" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.500C7 4 10 4 12 6c2-2 5-2 8-.500V19c-3-1.500-6-1.500-8 .500-2-2-5-2-8-.500zM12 6v13.500"/></symbol>
+<symbol id="i-exos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 1-4.500L16 4.500 19.500 8 8.500 19zM13.500 7l3.500 3.500"/></symbol>
+<symbol id="i-memo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.500" width="13.500" height="13" rx="3"/><path d="M8 4h9.500A3.500 3.500 0 0 1 21 7.500V16"/></symbol>
+<symbol id="i-annales" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H3.500c0 3 1 4.800 3.800 5M17 6h3.500c0 3-1 4.800-3.800 5M12 15v4M8 20h8"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="5" width="19" height="14" rx="4"/><path d="m10.300 9.300 4.700 2.700-4.700 2.700z" fill="currentColor"/></symbol>
 <symbol id="i-bas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></symbol>
 <symbol id="i-loupe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
 <symbol id="i-soleil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.3" fill="currentColor"/><path d="M12 2v1.8M12 20.2V22M2 12h1.8M20.2 12H22M4.9 4.9l1.3 1.3M17.8 17.8l1.3 1.3M4.9 19.1l1.3-1.3M17.8 6.2l1.3-1.3"/></symbol>
@@ -256,8 +263,11 @@ footer i{position:absolute;top:22px;font-style:normal;font-size:14px;font-weight
 <div id="trouve" hidden><p id="res" role="status"></p><ol id="tl"></ol></div>
 </header>
 <div class="w"><nav id="mats" aria-label="Matières"></nav></div>
-<div class="w"><div class="feuille papier" id="feuille">
+<div class="w"><div class="feuille papier" id="feuille" data-o="video">
 <div class="intro" id="intro"><p class="sur"><b id="nom">Cours</b><span id="min"></span><span class="vu plume" id="vu" hidden>Vu</span></p><h2 id="titre">Chargement…</h2><p id="desc"></p></div>
+<div class="onglets" id="onglets" role="tablist" aria-label="Contenu du chapitre" hidden></div>
+<div id="cote"><div></div></div>
+<div id="pan" role="tabpanel"></div>
 <div class="film lu" id="film"><video id="v" controls playsinline preload="metadata"></video>
 <button id="couv" type="button"><svg id="cvol" viewBox="0 0 470 300" aria-hidden="true"><path d="M-10 196C60 190 142 160 138 98 134 48 74 52 82 98c10 56 128 52 214-8"/><g><use href="#feuilleton" transform="translate(296 40) rotate(-4) scale(1.35)"/></g></svg><svg id="cdes" class="grande" aria-hidden="true"><use id="cic"/></svg><span id="lance"><span><span><svg aria-hidden="true"><use href="#i-play"/></svg></span></span><span><b id="ctitre">Lancer la vidéo</b><small id="cduree"></small></span></span></button>
 <button id="debut" class="t" type="button" aria-label="Depuis le début" hidden><span><svg class="ic" aria-hidden="true"><use href="#i-debut"/></svg><i>Depuis le début</i></span></button></div>
@@ -267,11 +277,15 @@ footer i{position:absolute;top:22px;font-style:normal;font-size:14px;font-weight
 </div></div>
 </div>
 <main id="cours"><div class="w parcours">
-<div class="grand" id="grand"><div class="etq"><h2 id="lt" class="plume"></h2><p id="bilan"></p><div class="jauge"><span id="jauge" style="transform:scaleX(0)"></span></div><p id="note"></p></div><svg class="grande" aria-hidden="true"><use id="gic"/></svg></div>
+<div class="grand" id="grand"><div class="etq"><h2 id="lt" class="plume"></h2><p id="bilan"></p><div class="jauge"><span id="jauge" style="transform:scaleX(0)"></span></div><p id="note"></p><div class="touches" id="raccourcis"></div></div><svg class="grande" aria-hidden="true"><use id="gic"/></svg></div>
 <div id="piste"><svg class="fil" id="fil" aria-hidden="true"></svg><ol id="liste"></ol><div class="vol" id="vol" aria-hidden="true"><svg><use href="#i-avion"/></svg></div></div>
 </div></main>
 <footer><p class="w">Site étudiant, non officiel. Ta progression est gardée sur cet appareil seulement.</p></footer>
 
+<script src="katex/katex.min.js" defer></script>
+<script src="cours.js?v=25f66247"></script>
+<script src="python.js?v=7c3795b8"></script>
+<script src="labo.js?v=71ebbdda"></script>
 <script>
 {
 const $=i=>document.getElementById(i),v=$('v'),R=document.documentElement;R.lang='fr';
@@ -282,9 +296,9 @@ const plat=s=>s.replace(/œ/gi,'oe').normalize('NFD').replace(/[\u0300-\u036f]/g
 const el=(t,p={},...k)=>{const e=document.createElement(t);for(const x in p)x in e?e[x]=p[x]:e.setAttribute(x,p[x]);e.append(...k);return e};
 const NS='http://www.w3.org/2000/svg',ic=n=>{const s=document.createElementNS(NS,'svg'),u=document.createElementNS(NS,'use');u.setAttribute('href','#i-'+n);s.setAttribute('aria-hidden','true');s.append(u);return s};
 const calme=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,GO='cubic-bezier(.23,1,.32,1)';
-let mem={p:{},m:{},der:'',st:false,vit:'1',mode:''};try{mem={...mem,...JSON.parse(localStorage.getItem('revisions-ipsa')||'{}')}}catch{}
+let mem={p:{},m:{},der:'',st:false,vit:'1',mode:'',c:{},k:{},a:{},o:'cours'};try{mem={...mem,...JSON.parse(localStorage.getItem('revisions-ipsa')||'{}')}}catch{}
 const garder=()=>{try{localStorage.setItem('revisions-ipsa',JSON.stringify(mem))}catch{}};
-let L=[],cur=null,vue='Ae111',piste=null,secours=null,essai=0,jeton=0;
+let I={},L=[],cur=null,vue='Ae111',piste=null,secours=null,essai=0,jeton=0;
 
 // Clair ou sombre : suit l'appli, sauf si on a choisi
 const nuit=matchMedia('(prefers-color-scheme:dark)'),auto=()=>R.dataset.theme?R.dataset.theme==='dark':nuit.matches,sombre=()=>mem.mode?mem.mode==='sombre':auto();
@@ -296,8 +310,9 @@ $('mode').onclick=()=>{const f=()=>{const s=!sombre();mem.mode=s===auto()?'':s?'
 
 // Cahiers
 const cahiers=M.map(m=>{const b=el('button',{type:'button',className:'cahier',onclick:()=>choisir(m[0])},ic(m[0]),m[1]);b.style.setProperty('--k',m[2]);b.style.setProperty('--l',m[3]);return b});$('mats').append(...cahiers);
-const de=m=>L.filter(x=>x.id.startsWith(m+'-')),vus=y=>y.filter(x=>(mem.p[x.id]||{}).vu).length;
-function rangee(centrer){M.forEach((m,i)=>{const b=cahiers[i],y=de(m[0]),plein=y.length&&vus(y)===y.length;b.setAttribute('aria-pressed',String(m[0]===vue));if(y.length){const n=vus(y);b.setAttribute('aria-label',m[1]+(n?', '+n+(n>1?' vidéos vues':' vidéo vue')+' sur '+y.length:', pas commencé'))}b.querySelector('i')?.remove();if(plein)b.append(el('i'));if(m[0]===vue&&centrer){const s=$('mats');s.scrollTo({left:b.offsetLeft-(s.clientWidth-b.offsetWidth)/2,behavior:calme()||centrer==='net'?'auto':'smooth'})}})}
+const de=m=>L.filter(x=>x.id.startsWith(m+'-')),etat=id=>{const e=mem.c[id]=mem.c[id]||{};e.s=e.s||{};e.x=e.x||{};return e};
+const bilan=x=>{const i=I[x.id],e=mem.c[x.id]||{};return{s:i?i.s.length:0,sf:Object.keys(e.s||{}).length,x:i?i.x:0,xf:Object.values(e.x||{}).filter(v=>v>0).length,v:!!(mem.p[x.id]||{}).vu}},fait=x=>{const b=bilan(x);return b.s?b.sf>=b.s:b.v},vus=y=>y.filter(fait).length;
+function rangee(centrer){M.forEach((m,i)=>{const b=cahiers[i],y=de(m[0]),plein=y.length&&vus(y)===y.length;b.setAttribute('aria-pressed',String(m[0]===vue));if(y.length){const n=vus(y);b.setAttribute('aria-label',m[1]+(n?', '+n+(n>1?' chapitres finis':' chapitre fini')+' sur '+y.length:', pas commencé'))}b.querySelector('i')?.remove();if(plein)b.append(el('i'));if(m[0]===vue&&centrer){const s=$('mats');s.scrollTo({left:b.offsetLeft-(s.clientWidth-b.offsetWidth)/2,behavior:calme()||centrer==='net'?'auto':'smooth'})}})}
 // Ouvrir un cahier montre sa dernière vidéo ; la position de celle qu'on quitte est gardée
 function choisir(m){const y=de(m);$('q').value='';if(!y.length)return;if(cur&&cur.id.startsWith(m+'-'))rangee(1);else ouvrir((y.find(x=>x.id===mem.m[m])||y[0]).id)}
 function barre(){document.querySelector('meta[name=theme-color]').content=sombre()?'#151b19':mat(vue+'-')[2]}
@@ -308,18 +323,19 @@ const numero=x=>{const n=x.id.split('-')[1];return n.endsWith('bis')?el('small',
 const minutes=x=>Math.round(x.duree/60)+' min';
 
 // Parcours : un rond par vidéo, relié par une trajectoire
-function rang(x,i){const p=mem.p[x.id]||{},pc=p.vu?0:Math.min(100,100*(p.t||0)/x.duree),em=el('em',{},minutes(x));
- if(pc>1)em.append(el('i',{},el('span',{style:'width:'+pc+'%'})));if(p.vu)em.append(el('span',{className:'vu plume'},'Vu'));
- const b=el('button',{type:'button',className:'rang'+(cur===x?' la':'')+(p.vu?' fini':''),onclick:()=>{$('q').value='';ouvrir(x.id);haut()}},el('span',{className:'n'},el('span',{},p.vu?ic('ok'):numero(x))),el('span',{className:'tx'},el('strong',{},x.titre),el('small',{},x.sous),em));
+function rang(x,i){const p=mem.p[x.id]||{},f=fait(x),q=bilan(x),pc=p.vu?0:Math.min(100,100*(p.t||0)/x.duree),em=el('em',{});
+ if(q.s){const u=(t,o)=>el('span',{className:o?'ok':''},t);em.className='pips';em.append(u(q.sf?`Cours ${q.sf}/${q.s}`:'Cours',q.sf>=q.s));if(q.x)em.append(u(q.xf?`Exos ${q.xf}/${q.x}`:q.x+' exos',q.xf>=q.x));em.append(u(p.vu?'Vidéo vue':'Vidéo '+minutes(x),p.vu))}
+ else{em.append(minutes(x));if(pc>1)em.append(el('i',{},el('span',{style:'width:'+pc+'%'})));if(p.vu)em.append(el('span',{className:'vu plume'},'Vu'))}
+ const b=el('button',{type:'button',className:'rang'+(cur===x?' la':'')+(f?' fini':''),onclick:()=>{$('q').value='';if(cur===x)montrer(q.s?'cours':'video');else ouvrir(x.id);haut()}},el('span',{className:'n'},el('span',{},f?ic('ok'):numero(x))),el('span',{className:'tx'},el('strong',{},x.titre),el('small',{},x.sous),em));
  b.style.setProperty('--x',[0,1,1.6,1][i%4]);if(cur===x)b.setAttribute('aria-current','true');return el('li',{},b)}
 let ici=null;
 function fil(vole){const o=$('piste').getBoundingClientRect(),y=de(vue),R=[...$('liste').querySelectorAll('.n')].map(n=>n.getBoundingClientRect()),N=R.map(r=>[r.left-o.left+r.width/2,r.top-o.top+r.height/2-3]);
- $('fil').replaceChildren(...N.slice(1).map(([c,e],k)=>{const[a,b]=N[k],h=(e-b)/2,q=document.createElementNS(NS,'path');q.setAttribute('d',`M${a} ${b}C${a} ${b+h} ${c} ${e-h} ${c} ${e}`);if((mem.p[y[k].id]||{}).vu)q.setAttribute('class','fait');return q}));
+ $('fil').replaceChildren(...N.slice(1).map(([c,e],k)=>{const[a,b]=N[k],h=(e-b)/2,q=document.createElementNS(NS,'path');q.setAttribute('d',`M${a} ${b}C${a} ${b+h} ${c} ${e-h} ${c} ${e}`);if(fait(y[k]))q.setAttribute('class','fait');return q}));
  const k=y.indexOf(cur),w=$('vol');w.hidden=k<0||!N[k]||!CSS.supports('offset-path','path("M0 0L1 1")');if(w.hidden){ici=null;return}
  const X=Math.round(N[k][0]-R[k].width*.47),Y=Math.round(N[k][1]-R[k].height*.44),d=vole&&ici&&!calme()?ici:null;
  w.style.offsetPath=`path("M${d?`${d[0]} ${d[1]}C${d[0]+70} ${d[1]-70} ${X-95} ${Y+95} ${X} ${Y}`:`${X-9} ${Y+9}L${X} ${Y}`}")`;if(d)w.animate([{offsetDistance:'0%'},{offsetDistance:'100%'}],{duration:950,easing:'cubic-bezier(.77,0,.175,1)'});ici=[X,Y]}
 function liste(neuf,vole){chercher($('q').value);const y=de(vue),n=vus(y),k=mat(vue+'-');$('lt').textContent=k[1];$('gic').setAttribute('href','#i-'+k[0]);
- $('bilan').textContent=y.length+' vidéos, '+Math.round(y.reduce((s,x)=>s+x.duree,0)/60)+' minutes';$('jauge').style.transform='scaleX('+(y.length?n/y.length:0)+')';$('note').textContent=n?n+(n>1?' vues':' vue')+' sur '+y.length:'Pas encore commencé';const plein=n>0&&n===y.length;$('grand').classList.toggle('fini',plein);if(plein)$('note').textContent='Toutes vues, bravo !';
+ {const c=y.filter(x=>I[x.id]),e=c.reduce((s,x)=>s+I[x.id].x,0),h=Math.round(y.reduce((s,x)=>s+x.duree,0)/60);$('bilan').textContent=c.length?`${c.length} cours, ${e} exercices, ${y.length} vidéos`:y.length+' vidéos, '+h+' minutes'}$('jauge').style.transform='scaleX('+(y.length?n/y.length:0)+')';$('note').textContent=n?n+(n>1?' chapitres finis':' chapitre fini')+' sur '+y.length:'Pas encore commencé';$('raccourcis').replaceChildren(...(I['annales-'+vue]?[Cours.touche('Annales','etoile',()=>{montrer('annales');haut()},'petit')]:[]),...(y.some(x=>I[x.id])?[Cours.touche('Cartes mémo','liste',()=>{portee='tout';montrer('memo');haut()},'petit')]:[]));const plein=n>0&&n===y.length;$('grand').classList.toggle('fini',plein);if(plein)$('note').textContent='Tout est fini, bravo !';
  $('liste').replaceChildren(...y.map(rang));fil(vole);if(neuf){entre($('liste'));entre($('fil'))}}
 const taille=new ResizeObserver(()=>fil());taille.observe($('liste'));
 
@@ -327,11 +343,12 @@ const taille=new ResizeObserver(()=>fil());taille.observe($('liste'));
 const VIDES=new Set('le la les de du des un une et ou en au aux dans par pour sur que qui est ce ne pas the of and to in'.split(' '));
 const net=s=>' '+plat(s).replace(/[^a-z0-9]+/g,' ').trim()+' ';
 const surligne=(s,T)=>s.split(/([\p{L}\p{N}]+)/u).map(m=>m&&T.some(w=>plat(m).startsWith(w))?el('mark',{},m):m);
-function ligne(x,ch,T){const p=mem.p[x.id]||{},k=mat(x.id),b=el('button',{type:'button',className:'ligne',onclick:()=>{$('q').value='';if(ch)ouvrir(x.id,ch[0],true);else ouvrir(x.id);chercher('');haut()}},el('span',{},ic(k[0])),el('span',{},el('strong',{},...surligne(ch?ch[1]:x.titre,T)),el('small',{},...(ch?[k[1]+', '+x.titre]:surligne(x.sous,T)))),el('time',{},ch?mmss(ch[0]):p.vu?'Vu':minutes(x)));b.style.setProperty('--k',k[2]);b.style.setProperty('--l',k[3]);return el('li',{},b)}
+function ligne(x,ch,T){const p=mem.p[x.id]||{},k=mat(x.id),b=el('button',{type:'button',className:'ligne',onclick:()=>{$('q').value='';if(ch){ouvrir(x.id,ch[0],true);montrer('video')}else ouvrir(x.id);chercher('');haut()}},el('span',{},ic(k[0])),el('span',{},el('strong',{},...surligne(ch?ch[1]:x.titre,T)),el('small',{},...(ch?[k[1]+', '+x.titre]:surligne(x.sous,T)))),el('time',{},ch?mmss(ch[0]):p.vu?'Vu':minutes(x)));b.style.setProperty('--k',k[2]);b.style.setProperty('--l',k[3]);return el('li',{},b)}
 let idx=null,idxPret=false;
-const index=()=>idx??=fetch('index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{for(const o of d){const x=L.find(y=>y.id===o.id);if(x)x.mots=o.m.map(s=>' '+s+' ')}}).catch(()=>{}).then(()=>{idxPret=true;chercher($('q').value)});
+const index=()=>idx??=Promise.all([fetch('mots.json').then(r=>r.ok?r.json():[]).then(d=>{for(const o of d){const x=L.find(y=>y.id===o.id);if(x){x.cm=o.m.map(s=>' '+s+' ');x.xm=o.x.map(s=>' '+s+' ')}}}).catch(()=>{}),fetch('index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{for(const o of d){const x=L.find(y=>y.id===o.id);if(x)x.mots=o.m.map(s=>' '+s+' ')}}).catch(()=>{})]).then(()=>{idxPret=true;chercher($('q').value)});
+function lien(x,o,n,titre,T){const k=mat(x.id),b=el('button',{type:'button',className:'ligne',onclick:()=>{$('q').value='';chercher('');location.hash=x.id+'-'+o+'-'+(n+1);haut()}},el('span',{},ic(k[0])),el('span',{},el('strong',{},...surligne(titre,T)),el('small',{},k[1]+', '+x.titre)),el('time',{},o==='exos'?'Exo':'Cours'));b.style.setProperty('--k',k[2]);b.style.setProperty('--l',k[3]);return el('li',{},b)}
 function trouver(T,exact){const ok=s=>T.every(w=>exact&&w.length<5?s.includes(' '+w+' ')||s.includes(' '+w+'s '):s.includes(' '+w)),r={v:[],c:[],m:[]};
- for(const x of L){if(ok(net(x.titre+' '+x.sous)))r.v.push(ligne(x,null,T));let n=0;x.ch.forEach((c,i)=>{if(ok(net(c[1])))r.c.push(ligne(x,c,T));else if(x.mots&&n<3&&ok(x.mots[i])){n++;r.m.push(ligne(x,c,T))}})}return r}
+ for(const x of L){if(ok(net(x.titre+' '+x.sous)))r.v.push(ligne(x,null,T));let n=0,z=0;I[x.id]?.s.forEach((s,i)=>{if(ok(net(s)))r.c.unshift(lien(x,'cours',i,s,T));else if(x.cm&&z<2&&ok(x.cm[i])){z++;r.m.unshift(lien(x,'cours',i,s,T))}});x.xm?.forEach((s,i)=>{if(z<3&&ok(s)){z++;r.m.push(lien(x,'exos',i,'Exercice '+(i+1),T))}});x.ch.forEach((c,i)=>{if(ok(net(c[1])))r.c.push(ligne(x,c,T));else if(x.mots&&n<3&&ok(x.mots[i])){n++;r.m.push(ligne(x,c,T))}})}return r}
 function chercher(q){const T=net(q).trim().split(' ').filter(w=>w.length>1&&!VIDES.has(w)).map(w=>w.length>4?w.replace(/[sx]$/,''):w);
  $('trouve').hidden=!T.length;if(!T.length)return;index();let r=trouver(T,true);if(!r.v.length&&!r.c.length&&!r.m.length)r=trouver(T,false);
  const d=[...r.v,...r.c],n=d.length+r.m.length;if(d.length&&r.m.length)d.push(el('li',{className:'sep'},'Évoqué aussi dans'));
@@ -342,13 +359,42 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('trouve').hidden){$('q').
 
 // Pose le texte sur les lignes du cahier : titre sur une ligne fine, présentation et titre des chapitres sur une ligne forte
 function caler(){const i=parseFloat(getComputedStyle(R).getPropertyValue('--i')),h=$('feuille').getBoundingClientRect().top+$('feuille').clientTop;
- for(const[e,pas,b]of[[$('titre'),i,.34],[$('desc'),4*i,.34],[document.querySelector('h3'),4*i,.5],[$('ch'),i,.34]]){e.style.marginTop=0;const c=getComputedStyle(e.id==='ch'?e.querySelector('button')||e:e),y=e.getBoundingClientRect().top-h+parseFloat(c.paddingTop)+parseFloat(c.lineHeight)/2+b*parseFloat(c.fontSize);e.style.marginTop=(Math.ceil((y-1)/pas)*pas-y).toFixed(1)+'px'}}
+ for(const[e,pas,b]of[[$('titre'),i,.34],[$('desc'),4*i,.34],[document.querySelector('.chap h3'),4*i,.5],[$('ch'),i,.34]]){e.style.marginTop=0;const c=getComputedStyle(e.id==='ch'?e.querySelector('button')||e:e),y=e.getBoundingClientRect().top-h+parseFloat(c.paddingTop)+parseFloat(c.lineHeight)/2+b*parseFloat(c.fontSize);e.style.marginTop=(Math.ceil((y-1)/pas)*pas-y).toFixed(1)+'px'}}
 const largeur=new ResizeObserver(caler);largeur.observe($('feuille'));document.fonts?.ready.then(caler);
 
 // Chapitres
 let chi=-1;
 function chapitre(){if(!cur)return;let i=0;cur.ch.forEach((c,k)=>{if(v.currentTime>=c[0]-.3)i=k});if(i===chi)return;chi=i;[...$('ch').children].forEach((li,k)=>{const b=li.firstChild;k===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});const o=$('ch');if(o.scrollHeight>o.clientHeight+4)o.scrollTop=Math.max(0,Math.floor((o.children[i].offsetTop-80)/32)*32)}
 $('bch').onclick=()=>$('bch').setAttribute('aria-expanded',String($('chap').classList.toggle('ouvert')));
+
+// Onglets du chapitre : cours, exercices, cartes mémo, annales, vidéo
+const ONGLETS=[['cours','Cours'],['exos','Exos'],['memo','Mémo'],['annales','Annales'],['video','Vidéo']];let vues={},portee='chapitre',vise=0;
+const fiches={},fiche=id=>fiches[id]??=fetch('c/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{fiches[id]=null;return null});
+function suivre(){const m=location.hash.slice(1).match(/^([A-Za-z]+\d+-\d+(?:bis)?)(?:-(cours|exos|memo|annales|video))?(?:-(\d+))?$/);if(!m||!L.some(x=>x.id===m[1]))return false;vise=+m[3]||0;ouvrir(m[1],null,false,m[2]||null);return true}
+function onglets(){const i=I[cur.id],D={cours:!!i,exos:!!(i&&i.x),memo:!!(i&&i.m),annales:!!I['annales-'+vue],video:true},L=ONGLETS.filter(o=>D[o[0]]);$('onglets').hidden=L.length<2;$('onglets').replaceChildren(...L.map(([o,n])=>{const s=ic(o);s.setAttribute('class','ic');return el('button',{type:'button',role:'tab',id:'o-'+o,'aria-selected':String(o===mem.o),'aria-controls':o==='video'?'film':'pan',onclick:()=>{const h=$('intro').getBoundingClientRect().bottom;montrer(o);if(h<0)scrollTo({top:h+scrollY,behavior:'instant'})}},s,n)}));return D}
+function montrer(o,neuf){if(!cur)return;const i=I[cur.id];if(o!=='video'&&!(o==='annales'?I['annales-'+vue]:i&&(o!=='exos'||i.x)))o=i?'cours':'video';if(o!=='video'&&!v.paused)v.pause();mem.o=o;garder();$('feuille').dataset.o=o;onglets();const h=cur.id+(i||o==='annales'?'-'+o:'');if(location.hash.slice(1).replace(/-\d+$/,z=>/-(cours|exos)-\d+$/.test(location.hash)?'':z)!==h)history.replaceState(null,'','#'+h);
+ $('pan').setAttribute('aria-labelledby','o-'+o);if(o==='video'){caler();return}remplir(o)}
+async function remplir(o){const x=cur,k=o==='annales'?o+vue:o+(o==='memo'?portee:'');if(!vues[k]){$('pan').replaceChildren(el('p',{className:'bilan'},'Chargement…'));$('cote').firstChild.replaceChildren();const d=await fiche(o==='annales'?'annales-'+vue:x.id);if(cur!==x||mem.o!==o)return;if(!d){$('pan').replaceChildren(el('p',{className:'bilan'},'Ce contenu ne se charge pas. Vérifie ta connexion, puis rouvre la page.'));return}vues[k]=await ({cours:pageCours,exos:pageExos,memo:pageMemo,annales:pageAnnales})[o](d,x);if(cur!==x||mem.o!==o)return}
+ const[a,b]=vues[k];$('pan').replaceChildren(a);$('cote').firstChild.replaceChildren(...b);if(a.anime!==1){a.anime=1;Cours.entre(a)}if(vise){const c=$((o==='exos'?'e':'s')+vise);vise=0;if(c)setTimeout(()=>c.scrollIntoView({behavior:calme()?'auto':'smooth',block:'start'}),60)}reperer()}
+const carteVideo=x=>el('button',{type:'button',className:'carte-video',onclick:()=>{montrer('video');haut();lire()}},el('span',{},Cours.ico('play')),el('span',{},el('b',{},'La vidéo du chapitre'),el('small',{},(mem.p[x.id]||{}).vu?'Vue, à revoir en '+minutes(x):minutes(x)+', avant ou après le cours')));
+const pied=(...t)=>el('div',{className:'touches',style:'margin-top:30px'},...t);
+function pageCours(d,x){const essentiel=el('div',{className:'sur-papier lecon'},el('h3',{},'L’essentiel'),...Cours.blocs(d.f));Cours.math(essentiel);const e=etat(x.id),li=d.s.map((s,i)=>el('li',{className:e.s[i]?'ok':''},el('a',{href:'#'+x.id+'-cours-'+(i+1)},el('i',{},Cours.ico('ok')),Cours.H('span',s.t)))),r=Cours.chapitre(d,e,i=>{li[i].className=e.s[i]?'ok':'';garder();rangee();liste()}),y=L[L.indexOf(x)+1];
+ const som=el('details',{className:'somm'},el('summary',{},Cours.ico('liste'),'Sommaire'),el('ol',{},...li));if(innerWidth>999)som.open=true;const inter=Cours.touche('Mode interro','oeil',()=>{const o=r.classList.toggle('interro');r.querySelectorAll('.essentiel.vu').forEach(z=>z.classList.remove('vu'));inter.setAttribute('aria-pressed',String(o))},'petit');inter.setAttribute('aria-pressed','false');inter.title='Cache les définitions et les formules pour te tester';
+ const z=el('div',{},r,pied(d.x.length?Cours.touche('Passer aux exercices','crayon',()=>{montrer('exos');haut()},'vif'):'',y?Cours.touche('Chapitre suivant','suite',()=>{mem.o='cours';ouvrir(y.id);haut()}):''),essentiel);z.li=li;z.S=r.S;return[z,[carteVideo(x),som,el('div',{className:'outils'},inter,imprimer())]]}
+const imprimer=()=>Cours.touche('Imprimer','imprimante',()=>print(),'petit');
+function pageExos(d,x){const e=etat(x.id),b=el('p',{className:'bilan'}),j=el('span',{}),maj=()=>{const n=Object.values(e.x).filter(v=>v>0).length;b.textContent=n+' réussi'+(n>1?'s':'')+' sur '+d.x.length;j.style.width=100*n/d.x.length+'%'},note=i=>v=>{if(v)e.x[i]=v;else delete e.x[i];garder();maj();liste()};maj();const F=el('div',{className:'lecon'},...Cours.blocs(d.f));Cours.math(F);const f=el('details',{className:'somm'},el('summary',{},Cours.ico('etoile'),'L’essentiel du chapitre'),el('div',{style:'padding:2px 14px 12px;font-size:16px'},F));if(innerWidth>999)f.open=true;
+ return[el('div',{className:'liste-exos'},...d.x.map((q,i)=>Cours.exercice(q,i,e.x[i],note(i)))),[b,el('div',{className:'barre'},j),f,el('div',{className:'outils'},Cours.touche('Revoir le cours','livre',()=>{montrer('cours');haut()},'petit'),imprimer())]]}
+async function pageMemo(d,x){const D=portee==='tout'?(await Promise.all(de(vue).filter(y=>I[y.id]).map(y=>fiche(y.id).then(f=>f&&[y,f])))).filter(Boolean):[[x,d]],C=D.flatMap(([y,f])=>f.m.map(([q,r])=>({q:Cours.H('span',q).textContent&&q,r,de:y.titre,id:Cours.cle(q)}))),mot=(t,p)=>{const b=el('button',{type:'button','aria-pressed':String(portee===p),onclick:()=>{portee=p;montrer('memo')}},t);return b};
+ const r=Cours.memo(C,mem.k,garder);r.querySelectorAll('.fiche b').forEach(()=>{});const j=Cours.JOUR(),du=C.filter(c=>!(mem.k[c.id]&&mem.k[c.id][1]>j)).length;return[el('div',{},el('div',{className:'choix',style:'justify-content:center;margin-bottom:22px'},mot('Ce chapitre','chapitre'),mot('Toute la matière','tout')),r),[el('p',{className:'bilan'},du+' carte'+(du>1?'s':'')+' à revoir sur '+C.length),el('p',{className:'aide'},'Une carte sue revient plus tard : dans 1, 3, 7, 16, puis 35 jours. Une carte ratée revient tout de suite.')]]}
+function pageAnnales(d){let s=0;const z=el('div',{className:'liste-exos'}),avis=el('p',{className:'avis'}),tit=el('h3',{className:'sur-papier'}),total=el('p',{className:'bilan','aria-live':'polite'}),ch=el('div',{className:'choix',style:'margin-bottom:16px'}),info=el('p',{className:'bilan'}),chr=el('p',{className:'bilan',style:'font-size:34px;font-variant-numeric:tabular-nums'});let t=null,fin=0;const aff=()=>{const m=Math.max(0,Math.round((fin-Date.now())/1e3));chr.textContent=Math.floor(m/60)+':'+String(m%60).padStart(2,'0');if(!m&&t){clearInterval(t);t=null;go.querySelector('span').lastChild.textContent='Temps écoulé'}};
+ const go=Cours.touche('Lancer le chrono','play',()=>{if(t){clearInterval(t);t=null;pose();return}fin=Date.now()+d.sujets[s].d*6e4;t=setInterval(aff,500);aff();go.querySelector('span').lastChild.textContent='Arrêter'},'petit vif');const pose=()=>{chr.textContent=d.sujets[s].d+':00';go.querySelector('span').lastChild.textContent='Lancer le chrono'};
+ const voir=k=>{s=k;if(t){clearInterval(t);t=null}const q=d.sujets[k],e=mem.a[d.id+k]=mem.a[d.id+k]||{};[...ch.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));tit.textContent=mat(d.id.slice(8)+'-')[1]+' : '+el('p',{innerHTML:q.t}).textContent+', '+q.d+' minutes';avis.innerHTML=q.n||'';avis.hidden=!q.n;info.innerHTML=q.t;pose();const note=()=>{const V=q.x.map((_,i)=>e[i]).filter(v=>v!=null),x=v=>String(v).replace('.',',');total.textContent=V.length?'Ta note : '+x(V.reduce((a,b)=>a+b,0))+' / '+x(V.length<q.x.length?q.x.reduce((a,o,i)=>a+(e[i]!=null?o.pts:0),0):q.p)+(V.length<q.x.length?', sur '+V.length+' exercice'+(V.length>1?'s':''):''):'Ouvre le corrigé, puis donne-toi des points.'};note();z.replaceChildren(...q.x.map((o,i)=>Cours.exercice(o,i,e[i],v=>{e[i]=v;garder();note()})))};
+ ch.append(...d.sujets.map((q,k)=>{const b=Cours.H('button',q.t);b.type='button';b.onclick=()=>voir(k);return b}));voir(0);return[el('div',{},ch,tit,avis,z),[info,chr,el('div',{className:'outils'},go,imprimer()),total,el('p',{className:'aide'},'Installe-toi comme le jour J : pas de téléphone, une feuille, et le corrigé seulement à la fin.')]]}
+function reperer(){const z=$('pan').firstChild;if(!z?.S||mem.o!=='cours')return;let k=0;z.S.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)k=i});z.li.forEach((l,i)=>l.classList.toggle('la',i===k))}
+addEventListener('scroll',reperer,{passive:true});
+// Sur le papier, un cours est imprimé en entier : démonstrations ouvertes et exemples résolus. À l'écran, tout se referme ensuite.
+addEventListener('beforeprint',()=>{if(mem.o!=='cours')return;const P=$('pan');P.querySelectorAll('details').forEach(q=>q.open=true);for(let k=0;k<9;k++){const T=P.querySelectorAll('.etapes>.touches');if(!T.length)break;T.forEach(t=>t.lastElementChild.click())}});
+addEventListener('afterprint',()=>{if(mem.o!=='cours')return;const y=scrollY;vues={};montrer('cours');setTimeout(()=>scrollTo({top:y,behavior:'instant'}),80)});
 
 // Lecture
 const lots={},lot=m=>lots[m]??=fetch('m/'+m+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{lots[m]=null;return[]});
@@ -360,15 +406,15 @@ let saut=0,pret=false,charge=false,dern=0;
 const aller=t=>{const n=++saut,j=jeton;if(!v.readyState){v.dataset.dep=t;return}v.currentTime=t;
  if(!secours&&t>10)setTimeout(()=>{if(n===saut&&j===jeton&&!secours&&!v.seeking&&v.currentTime<t-8)entiere(t,!v.paused)},1500)};
 function couverture(dep){const p=mem.p[cur.id]||{};$('cic').setAttribute('href','#i-'+mat(cur.id)[0]);$('ctitre').textContent=dep?'Reprendre à '+mmss(dep):p.vu?'Revoir la vidéo':'Lancer la vidéo';$('cduree').textContent=dep?'Encore '+Math.max(1,Math.round((cur.duree-dep)/60))+' min':minutes(cur);$('debut').hidden=!dep;$('film').classList.remove('lu')}
-function ouvrir(id,t=null,jouer=false){const x=L.find(y=>y.id===id);if(!x)return;
- if(cur===x){if(t!==null)aller(t);if(jouer)lire();return}
+function ouvrir(id,t=null,jouer=false,o=null){const x=L.find(y=>y.id===id);if(!x)return;
+ if(cur===x){if(t!==null)aller(t);if(jouer)lire();if(o)montrer(o);return}
  noter();const premier=!cur,k=mat(id),i=L.indexOf(x),autre=premier||mat(cur.id)!==k||vue!==k[0];
  cur=x;chi=-1;essai=0;pret=charge=false;dern=0;jeton++;if(secours){URL.revokeObjectURL(secours);secours=null}
  vue=k[0];couleurs(vue);
  $('nom').textContent=x.nom;$('min').textContent=minutes(x);$('titre').textContent=x.titre;$('desc').textContent=x.desc||x.sous;$('vu').hidden=!(mem.p[id]||{}).vu;$('etat').textContent='';$('prec').disabled=!i;$('suiv').disabled=i===L.length-1;
  $('ch').replaceChildren(...x.ch.map(c=>{const r=/^Mini-quiz/.test(c[1])?'?':/(À retenir|par cœur|avant-examen)$/.test(c[1])?'★':'',b=el('button',{type:'button',onclick:()=>{aller(c[0]);lire()}},el('time',{},mmss(c[0])),el('span',r?{'data-r':r}:{},c[1]));if(r)b.className='repere';return el('li',{},b)}));$('ch').scrollTop=0;
  const p=mem.p[id]||{},dep=t!==null?t:(p.t>5&&p.t<x.duree-15?p.t:0);v.pause();v.removeAttribute('poster');v.dataset.dep=dep;v.src=x.src;v.playbackRate=v.defaultPlaybackRate=+mem.vit;couverture(dep);
- mem.der=mem.m[k[0]]=id;garder();caler();titres(x);rangee(premier?'net':1);liste(autre,!autre);chapitre();if(!premier){entre($('titre'));entre($('desc'),50,8)}if(location.hash.slice(1)!==id)location.hash=id;if(jouer)lire()}
+ mem.der=mem.m[k[0]]=id;garder();caler();titres(x);rangee(premier?'net':1);liste(autre,!autre);chapitre();if(!premier){entre($('titre'));entre($('desc'),50,8)}vues={};montrer(o||(jouer?'video':mem.o==='annales'?'cours':mem.o),1);if(jouer)lire()}
 v.addEventListener('loadedmetadata',()=>{const d=+v.dataset.dep;if(d){v.dataset.dep=0;aller(d)}v.playbackRate=+mem.vit});
 v.addEventListener('loadeddata',()=>{pret=true});
 // Solution de secours : télécharger la vidéo entière, puis la lire
@@ -382,17 +428,17 @@ v.addEventListener('play',()=>{$('film').classList.add('lu');const j=jeton;setTi
 function noter(){if(cur&&v.readyState&&v.currentTime>5&&!v.ended){const p=mem.p[cur.id]=mem.p[cur.id]||{};p.t=Math.round(v.currentTime)}}
 v.addEventListener('timeupdate',()=>{chapitre();if(!cur||v.seeking||Math.abs(v.currentTime-dern)<4)return;dern=v.currentTime;const p=mem.p[cur.id]=mem.p[cur.id]||{};p.t=Math.round(v.currentTime);if(v.currentTime>cur.duree-12)fini();garder()});
 // Vidéo finie : le « Vu » à l'encre rouge, comme dans la marge d'un cahier
-function fini(){const p=mem.p[cur.id]=mem.p[cur.id]||{};if(p.vu)return;p.vu=1;$('vu').hidden=false;if(!calme())$('vu').animate([{opacity:0,transform:'scale(1.9)'},{opacity:1,transform:'scale(.94)',offset:.7},{opacity:1,transform:'none'}],{duration:420,easing:GO});rangee()}
+function fini(){const p=mem.p[cur.id]=mem.p[cur.id]||{};if(p.vu)return;p.vu=1;$('vu').hidden=false;if(!calme())$('vu').animate([{opacity:0,transform:'scale(1.9)'},{opacity:1,transform:'scale(.94)',offset:.7},{opacity:1,transform:'none'}],{duration:420,easing:GO});rangee();liste()}
 v.addEventListener('ended',()=>{fini();mem.p[cur.id]={t:0,vu:1};garder();liste()});v.addEventListener('pause',()=>{if(cur){noter();garder();liste()}});
 $('couv').onclick=()=>lire();$('debut').onclick=()=>{v.dataset.dep=0;aller(0);lire()};
-const pas=d=>()=>{const y=L[L.indexOf(cur)+d];if(y){$('q').value='';ouvrir(y.id)}};$('prec').onclick=pas(-1);$('suiv').onclick=pas(1);
+const pas=d=>()=>{const y=L[L.indexOf(cur)+d];if(y){$('q').value='';ouvrir(y.id);haut()}};$('prec').onclick=pas(-1);$('suiv').onclick=pas(1);
 const bst=()=>{$('st').setAttribute('aria-pressed',String(!!mem.st));if(piste)piste.mode=mem.st?'showing':'hidden'};$('st').onclick=()=>{mem.st=!mem.st;garder();bst()};
 const bvit=()=>{$('vit').value=mem.vit;$('vtx').textContent=mem.vit.replace('.',',')+'×'};$('vit').onchange=()=>{mem.vit=$('vit').value;v.playbackRate=v.defaultPlaybackRate=+mem.vit;garder();bvit()};
-addEventListener('hashchange',()=>ouvrir(location.hash.slice(1)));
+addEventListener('hashchange',()=>suivre());
 const F=document.querySelector('footer');for(let n=1;n<48;n++){const i=el('i',{},String(n));i.style.left=n*80+1+'px';i.setAttribute('aria-hidden','true');F.append(i)}
 addEventListener('touchstart',()=>{},{passive:true}); // sans lui, Safari sur iPhone n'enfonce pas les touches
 bst();bvit();
-fetch('videos.json').then(r=>r.json()).then(d=>{const ins=s=>s.replace(/'/g,'’').replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/-t-(?=\p{L})/gu,'-t-\u2060');for(const x of d){for(const k of['titre','sous','nom','desc'])if(x[k])x[k]=ins(x[k]);for(const c of x.ch)c[1]=ins(c[1])}L=d;const h=location.hash.slice(1),ok=i=>L.some(x=>x.id===i);ouvrir(ok(h)?h:ok(mem.der)?mem.der:L[0].id)}).catch(()=>{$('titre').textContent='La liste des vidéos ne se charge pas';$('desc').textContent='Vérifie ta connexion, puis rouvre la page.'});
+Promise.all([fetch('videos.json').then(r=>r.json()),fetch('cours.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,c])=>{I=c;const ins=s=>s.replace(/'/g,'’').replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0').replace(/-t-(?=\p{L})/gu,'-t-\u2060');for(const x of d){for(const k of['titre','sous','nom','desc'])if(x[k])x[k]=ins(x[k]);for(const c of x.ch)c[1]=ins(c[1])}L=d;if(!suivre())ouvrir(L.some(x=>x.id===mem.der)?mem.der:L[0].id)}).catch(()=>{$('titre').textContent='Le sommaire ne se charge pas';$('desc').textContent='Vérifie ta connexion, puis rouvre la page.'});
 }
 </script>
 </body>
